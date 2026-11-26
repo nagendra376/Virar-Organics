@@ -1,9 +1,9 @@
-import express from "express";
+import express, { type Express, type Request, type Response } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
-const app = express();
+const app: Express = express();
 
 app.use(helmet());
 
@@ -24,7 +24,7 @@ app.use(
 );
 
 // Health check
-app.get("/api/health", (req, res) => {
+app.get("/api/health", (_req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: "Virar Organics API is running",
