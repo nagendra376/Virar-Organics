@@ -7,6 +7,7 @@ import { AppError } from "./utils/AppError.js";
 import {
   errorHandler
 } from "./middleware/error.middleware.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 // Feature routes will be registered here.
+app.use("/api/auth", authRoutes);
 
 // Handle unknown routes
 app.use((_req, _res, next) => {
