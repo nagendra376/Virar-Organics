@@ -1,34 +1,50 @@
-import express, { type Express, type Request, type Response } from "express";
+import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
-const app: Express = express();
+import { AppError } from "./utils/AppError.js";
+import {
+  errorHandler
+} from "./middleware/error.middleware.js";
+
+const app = express();
 
 app.use(helmet());
 
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
-    credentials: true,
+    credentials: true
   })
 );
 
-app.use(express.json());
+
+
+app.use(express.json({ limit: "1mb" }));
 
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 200,
+    limit: 200
   })
 );
 
-// Health check
-app.get("/api/health", (_req: Request, res: Response) => {
+app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,
-    message: "Virar Organics API is running",
+    message: "Virar Organics API is running"
   });
 });
+
+// Feature routes will be registered here.
+
+// Handle unknown routes
+app.use((_req, _res, next) => {
+  next(new AppError("Route not found", 404));
+});
+
+// Error handler must be last
+app.use(errorHandler);
 
 export default app;
