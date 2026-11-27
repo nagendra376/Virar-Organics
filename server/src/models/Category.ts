@@ -8,11 +8,28 @@ export interface ICategory extends Document {
 
 const categorySchema = new Schema<ICategory>(
   {
-    name: { type: String, required: true, unique: true, trim: true },
-    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    isActive: { type: Boolean, default: true },
+    name: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true
+    },
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true
+    },
+    isActive: {
+      type: Boolean,
+      default: true
+    },
   },
   { timestamps: true }
 );
 
-export default mongoose.model<ICategory>("Category", categorySchema);
+export default mongoose.model<ICategory>(
+  "Category",
+  categorySchema
+);
