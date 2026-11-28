@@ -61,3 +61,19 @@ export const cancelOrder = async (
     data: order
   });
 };
+
+export async function listAdminOrders(_req: Request, res: Response) {
+  const orders = await orderService.listAdminOrders();
+  res.json({ success: true, data: orders });
+}
+
+export async function updateOrderStatus(req: Request, res: Response) {
+  const { id } = req.params;
+  const status = req.body?.status;
+  if (typeof id !== "string" || (status !== "Shipped" && status !== "Delivered" && status !== "Cancelled")) {
+    throw new AppError("Invalid order ID or status", 400);
+  }
+
+  const order = await orderService.updateOrderStatus(id, status);
+  res.json({ success: true, data: order });
+}

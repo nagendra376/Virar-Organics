@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import { randomBytes } from "node:crypto";
 
 import Order from "../models/Order.js";
+import type { IOrder, OrderStatus } from "../models/Order.js";
+import Payment from "../models/Payment.js";
 import { AppError } from "../utils/AppError.js";
 import {
   reserveStock,
@@ -110,6 +112,10 @@ export const getMyOrders = async (userId: string) => {
 export const cancelOrder = async (
   orderId: string
 ) => {
+  if (!mongoose.isValidObjectId(orderId)) {
+    throw new AppError("Invalid order ID", 400);
+  }
+
   const session = await mongoose.startSession();
 
   try {
@@ -118,8 +124,7 @@ export const cancelOrder = async (
     await session.withTransaction(async () => {
       const order = await Order.findOne({
         _id: orderId,
-        orderStatus: "Pending",
-        paymentStatus: { $ne: "paid" },
+        orderStatus: { $in: ["Pending", "Paid"] },
         stockRestored: false
       }).session(session);
 
@@ -138,6 +143,17 @@ export const cancelOrder = async (
         session
       );
 
+      if (order.paymentMethod === "ONLINE" && order.paymentStatus === "paid") {
+        const payment = await Payment.updateOne(
+          { order: order._id, status: "captured" },
+          { $set: { status: "refund_pending" } },
+          { session },
+        );
+        if (!payment.matchedCount) {
+          throw new AppError("Captured payment could not be found", 409);
+        }
+      }
+
       order.orderStatus = "Cancelled";
       order.stockRestored = true;
 
@@ -151,3 +167,41 @@ export const cancelOrder = async (
     await session.endSession();
   }
 };
+
+function nextStatuses(order: Pick<IOrder, "orderStatus" | "paymentMethod">): OrderStatus[] {
+  switch (order.orderStatus) {
+    case "Pending":
+      return order.paymentMethod === "COD" ? ["Shipped", "Cancelled"] : ["Cancelled"];
+    case "Paid":
+      return ["Shipped", "Cancelled"];
+    case "Shipped":
+      return ["Delivered"];
+    default:
+      return [];
+  }
+}
+
+export async function listAdminOrders() {
+  const orders = await Order.find().sort({ createdAt: -1 }).lean();
+  return orders.map(order => ({ ...order, nextStatuses: nextStatuses(order) }));
+}
+
+export async function updateOrderStatus(orderId: string, status: "Shipped" | "Delivered" | "Cancelled") {
+  if (status === "Cancelled") return cancelOrder(orderId);
+  if (!mongoose.isValidObjectId(orderId)) throw new AppError("Invalid order ID", 400);
+
+  const order = await Order.findById(orderId);
+  if (!order) throw new AppError("Order not found", 404);
+  if (!nextStatuses(order).includes(status)) throw new AppError("Order cannot move to that status", 409);
+
+  const updates: { orderStatus: OrderStatus; paymentStatus?: "paid" } = { orderStatus: status };
+  if (status === "Delivered" && order.paymentMethod === "COD") updates.paymentStatus = "paid";
+
+  const updated = await Order.findOneAndUpdate(
+    { _id: orderId, orderStatus: order.orderStatus },
+    { $set: updates },
+    { new: true },
+  );
+  if (!updated) throw new AppError("Order changed. Refresh and try again.", 409);
+  return updated;
+}
