@@ -13,3 +13,7 @@ export const leadUpdateSchema = z.object({
   status: z.enum(["New", "Contacted", "Converted", "Lost"]),
   followUpDate: z.iso.date().nullable(),
 });
+
+export const leadNoteSchema = z.object({
+  note: z.string().trim().min(1, "Enter a note").max(1000),
+});

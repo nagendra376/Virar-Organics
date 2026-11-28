@@ -24,7 +24,10 @@ async function loadLeads(token: string) {
     if (response.status === 403) return { error: 'Use an Admin or Sales Executive account to view leads.' }
     if (response.ok) {
       const { data }: { data: Lead[] } = await response.json()
-      return { leads: data }
+      const today = localDate.format(new Date())
+      const followUps = data.filter(lead => lead.followUpDate &&
+        localDate.format(new Date(lead.followUpDate)) === today)
+      return { leads: data, followUps }
     }
   } catch {
     return { error: 'Leads could not be loaded. Please try again.' }
@@ -42,6 +45,21 @@ export default async function LeadsPage() {
       {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to view leads.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.leads?.length === 0 && <p>No enquiries have been submitted.</p>}
+      {result.followUps && (
+        <section className="mb-6 rounded border border-stone-200 bg-stone-50 p-4">
+          <h2 className="mb-3 font-semibold">Today&apos;s follow-ups</h2>
+          {result.followUps.length === 0 ? <p className="text-sm">No follow-ups scheduled for today.</p> : (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {result.followUps.map(lead => (
+                <li key={lead._id} className="rounded border border-stone-200 bg-white p-3 text-sm">
+                  <a href={`#lead-${lead._id}`} className="font-semibold underline">{lead.name}</a>
+                  <p>{lead.phone} · {lead.productName} × {lead.quantity}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {!!result.leads?.length && (
         <div className="overflow-x-auto rounded border border-stone-200">
           <table className="w-full text-left text-sm">
@@ -50,11 +68,12 @@ export default async function LeadsPage() {
                 <th scope="col" className="p-3">Lead</th>
                 <th scope="col" className="p-3">Product and quantity</th>
                 <th scope="col" className="p-3">Status and follow-up</th>
+                <th scope="col" className="p-3">Notes</th>
               </tr>
             </thead>
             <tbody>
               {result.leads.map(lead => (
-                <tr key={lead._id} className="border-t border-stone-200 align-top">
+                <tr key={lead._id} id={`lead-${lead._id}`} className="border-t border-stone-200 align-top">
                   <td className="p-3">
                     <p className="font-semibold">{lead.name}</p>
                     <p>{lead.phone}</p>
@@ -67,6 +86,9 @@ export default async function LeadsPage() {
                   <td className="min-w-72 p-3">
                     <LeadUpdateForm id={lead._id} status={lead.status}
                       date={lead.followUpDate ? localDate.format(new Date(lead.followUpDate)) : ''} />
+                  </td>
+                  <td className="p-3">
+                    <Link href={`/staff/leads/${lead._id}/notes`} className="underline" aria-label={`Notes for ${lead.name}`}>Notes</Link>
                   </td>
                 </tr>
               ))}
