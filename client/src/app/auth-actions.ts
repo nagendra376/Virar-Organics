@@ -13,23 +13,25 @@ async function authenticate(mode: 'login' | 'register', fields: FormData): Promi
     ...(mode === 'register' ? { name: String(fields.get('name') ?? '').trim() } : {}),
   }
 
+  let staff: boolean
   try {
     const response = await apiFetch(`/auth/${mode}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     })
-    const result: { token?: string; message?: string; errors?: { message: string }[] } = await response.json()
+    const result: { token?: string; user?: { role: string }; message?: string; errors?: { message: string }[] } = await response.json()
 
     if (!response.ok || !result.token) {
       return { error: result.errors?.[0]?.message || result.message || 'Authentication failed.' }
     }
     await setSessionToken(result.token)
+    staff = result.user?.role === 'admin' || result.user?.role === 'sales_executive'
   } catch {
     return { error: 'The account service is unavailable. Please try again.' }
   }
 
-  redirect('/')
+  redirect(staff ? '/staff/leads' : '/')
 }
 
 export async function login(_state: AuthState, fields: FormData) {

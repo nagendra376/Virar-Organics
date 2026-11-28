@@ -8,3 +8,8 @@ export const enquirySchema = z.object({
   quantity: z.string().trim().min(1, "Enter the quantity").max(50),
   message: z.string().trim().min(1, "Enter a message").max(1000),
 });
+
+export const leadUpdateSchema = z.object({
+  status: z.enum(["New", "Contacted", "Converted", "Lost"]),
+  followUpDate: z.iso.date().nullable(),
+});
