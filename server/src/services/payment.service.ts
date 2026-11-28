@@ -15,6 +15,11 @@ export const createPayment = async (
     throw new AppError("Invalid order ID", 400);
   }
 
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  if (!keyId?.startsWith("rzp_test_")) {
+    throw new AppError("Razorpay TEST mode is required", 503);
+  }
+
   const filter = {
   _id: orderId,
   user: userId,
@@ -41,7 +46,7 @@ export const createPayment = async (
       razorpayOrderId: order.razorpayOrderId,
       amount,
       currency: "INR",
-      keyId: process.env.RAZORPAY_KEY_ID
+      keyId
     };
   }
 
@@ -95,7 +100,7 @@ export const createPayment = async (
     razorpayOrderId: razorpayOrder.id,
     amount,
     currency: "INR",
-    keyId: process.env.RAZORPAY_KEY_ID
+    keyId
   };
 };
 

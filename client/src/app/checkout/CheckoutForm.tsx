@@ -5,14 +5,15 @@ import { useState, useTransition } from 'react'
 import type { FormEvent } from 'react'
 import { clearCart, useCart } from '../../lib/cart'
 import { currency } from '../../lib/currency'
-import { placeCodOrder } from './actions'
+import PayOrderButton from '../../components/PayOrderButton'
+import { placeOrder } from './actions'
 
 const field = 'w-full rounded border border-stone-300 px-3 py-2'
 
 export default function CheckoutForm() {
   const items = useCart()
   const [pending, startTransition] = useTransition()
-  const [result, setResult] = useState<Awaited<ReturnType<typeof placeCodOrder>>>()
+  const [result, setResult] = useState<Awaited<ReturnType<typeof placeOrder>>>()
   const subtotal = items.reduce((total, item) => total + item.product.price * item.quantity, 0)
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -21,7 +22,7 @@ export default function CheckoutForm() {
 
     const fields = new FormData(event.currentTarget)
     startTransition(async () => {
-      const next = await placeCodOrder(items.map(({ product, quantity }) => ({
+      const next = await placeOrder(items.map(({ product, quantity }) => ({
         productId: product._id,
         quantity,
       })), fields).catch(() => ({ error: 'The order could not be confirmed. Please try again later.' }))
@@ -33,7 +34,8 @@ export default function CheckoutForm() {
   if (result?.order) return (
     <>
       <h1 className="text-2xl font-semibold">Order placed</h1>
-      <p className="mt-3" role="status">Order {result.order.orderNumber} · {currency.format(result.order.totalAmount)} · Cash on delivery</p>
+      <p className="mt-3" role="status">Order {result.order.orderNumber} · {currency.format(result.order.totalAmount)} · {result.order.paymentMethod === 'COD' ? 'Cash on delivery' : 'Razorpay TEST'}</p>
+      {result.order.paymentMethod === 'ONLINE' && <PayOrderButton orderId={result.order.id} />}
       <div className="mt-4 flex flex-wrap gap-4">
         <Link href="/orders" className="underline">View My Orders</Link>
         <Link href="/" className="underline">Continue shopping</Link>
@@ -66,10 +68,15 @@ export default function CheckoutForm() {
               <input name="pincode" inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required className={field} />
             </label>
           </fieldset>
-          <section className="mt-6 border-t border-stone-200 pt-4">
-            <h2 className="font-semibold">Payment method</h2>
-            <p className="mt-2">Cash on delivery</p>
-          </section>
+          <fieldset disabled={pending} className="mt-6 grid gap-2 border-t border-stone-200 pt-4">
+            <legend className="font-semibold">Payment method</legend>
+            <label className="flex items-center gap-2">
+              <input type="radio" name="paymentMethod" value="COD" defaultChecked /> Cash on delivery
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="radio" name="paymentMethod" value="ONLINE" /> Razorpay TEST
+            </label>
+          </fieldset>
         </div>
 
         <section className="rounded border border-stone-200 p-4">

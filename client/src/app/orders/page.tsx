@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PayOrderButton from '../../components/PayOrderButton'
 import { apiFetch } from '../../lib/api'
 import { currency } from '../../lib/currency'
 import { getSessionToken } from '../../lib/session'
@@ -9,6 +10,8 @@ type Order = {
   createdAt: string
   orderStatus: string
   paymentMethod: 'COD' | 'ONLINE'
+  paymentStatus: string
+  reservationExpiresAt?: string
   totalAmount: number
   items: { product: string; name: string; unit: string; quantity: number }[]
 }
@@ -24,7 +27,7 @@ async function loadOrders(token: string) {
     if (response.status === 403) return { error: 'Use a customer account to see your orders.' }
     if (response.ok) {
       const { data }: { data: Order[] } = await response.json()
-      return { orders: data }
+      return { orders: data, loadedAt: Date.now() }
     }
   } catch {
     return { error: 'Orders could not be loaded. Please try again.' }
@@ -69,6 +72,10 @@ export default async function OrdersPage() {
               <p>{order.paymentMethod === 'COD' ? 'Cash on delivery' : 'Online payment'}</p>
               <p className="font-semibold">Total {currency.format(order.totalAmount)}</p>
             </div>
+            {order.paymentMethod === 'ONLINE' && <p className="mt-2 text-sm">Payment: {order.paymentStatus}</p>}
+            {order.paymentMethod === 'ONLINE' && order.orderStatus === 'Pending' &&
+              order.paymentStatus === 'pending' && order.reservationExpiresAt &&
+              Date.parse(order.reservationExpiresAt) > (result.loadedAt ?? 0) && <PayOrderButton orderId={order._id} />}
           </article>
         ))}
       </div>
