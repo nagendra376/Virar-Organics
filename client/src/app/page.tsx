@@ -57,7 +57,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         {listing?.products.map(product => (
           <article key={product._id} className="rounded border border-stone-200 p-4">
             <h2 className="font-semibold">
-              <Link href={`/products/${encodeURIComponent(product.slug)}`} className="underline">
+              <Link href={`/products/${encodeURIComponent(product.slug)}`}>
                 {product.name}
               </Link>
             </h2>
@@ -70,13 +70,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       {listing && (page > 1 || listing.pagination.totalPages > page) && (
         <nav aria-label="Product pages" className="mt-6 flex gap-4 text-sm">
           {page > 1 && (
-            <Link className="underline" href={{ pathname: '/', query: Object.fromEntries(catalogQuery(category, page - 1)) }}>
+            <Link className="font-semibold" href={{ pathname: '/', query: Object.fromEntries(catalogQuery(category, page - 1)) }}>
               Previous
             </Link>
           )}
           <span>Page {page}</span>
           {listing.pagination.totalPages > page && (
-            <Link className="underline" href={{ pathname: '/', query: Object.fromEntries(catalogQuery(category, page + 1)) }}>
+            <Link className="font-semibold" href={{ pathname: '/', query: Object.fromEntries(catalogQuery(category, page + 1)) }}>
               Next
             </Link>
           )}

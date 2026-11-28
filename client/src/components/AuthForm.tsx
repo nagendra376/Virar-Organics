@@ -35,7 +35,7 @@ export default function AuthForm({ register = false }: { register?: boolean }) {
         </button>
       </form>
       <p className="mt-5 text-sm">
-        <Link href={register ? '/login' : '/signup'} className="underline">
+        <Link href={register ? '/login' : '/signup'} className="font-semibold">
           {register ? 'Log in to an existing account' : 'Create an account'}
         </Link>
       </p>

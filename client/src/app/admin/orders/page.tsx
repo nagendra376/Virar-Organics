@@ -41,7 +41,7 @@ export default async function AdminOrdersPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-8">
       <h1 className="mb-5 text-2xl font-semibold">Manage orders</h1>
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to manage orders.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to manage orders.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.orders && (
         <AdminNav current="/admin/orders" />

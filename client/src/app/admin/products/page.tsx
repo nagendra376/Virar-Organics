@@ -36,7 +36,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
   return (
     <main className="mx-auto max-w-5xl px-5 py-8">
       <h1 className="mb-5 text-2xl font-semibold">Manage products</h1>
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to manage products.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to manage products.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {listing && categories && (
         <>
@@ -72,9 +72,9 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
 
           {(current > 1 || current < listing.pagination.totalPages) && (
             <nav aria-label="Product pages" className="mt-5 flex gap-4 text-sm">
-              {current > 1 && <Link href={`?page=${current - 1}`} className="underline">Previous</Link>}
+              {current > 1 && <Link href={`?page=${current - 1}`} className="font-semibold">Previous</Link>}
               <span>Page {current}</span>
-              {current < listing.pagination.totalPages && <Link href={`?page=${current + 1}`} className="underline">Next</Link>}
+              {current < listing.pagination.totalPages && <Link href={`?page=${current + 1}`} className="font-semibold">Next</Link>}
             </nav>
           )}
         </>

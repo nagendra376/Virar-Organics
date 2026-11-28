@@ -42,7 +42,7 @@ export default async function LeadsPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-8">
       <h1 className="mb-6 text-2xl font-semibold">Bulk Order Leads</h1>
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to view leads.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to view leads.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.leads?.length === 0 && <p>No enquiries have been submitted.</p>}
       {result.followUps && (
@@ -52,7 +52,7 @@ export default async function LeadsPage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {result.followUps.map(lead => (
                 <li key={lead._id} className="rounded border border-stone-200 bg-white p-3 text-sm">
-                  <a href={`#lead-${lead._id}`} className="font-semibold underline">{lead.name}</a>
+                  <a href={`#lead-${lead._id}`} className="font-semibold">{lead.name}</a>
                   <p>{lead.phone} · {lead.productName} × {lead.quantity}</p>
                 </li>
               ))}
@@ -88,7 +88,7 @@ export default async function LeadsPage() {
                       date={lead.followUpDate ? localDate.format(new Date(lead.followUpDate)) : ''} />
                   </td>
                   <td className="p-3">
-                    <Link href={`/staff/leads/${lead._id}/notes`} className="underline" aria-label={`Notes for ${lead.name}`}>Notes</Link>
+                    <Link href={`/staff/leads/${lead._id}/notes`} className="font-semibold" aria-label={`Notes for ${lead.name}`}>Notes</Link>
                   </td>
                 </tr>
               ))}

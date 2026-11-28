@@ -37,13 +37,13 @@ export default function CheckoutForm() {
       <p className="mt-3" role="status">Order {result.order.orderNumber} · {currency.format(result.order.totalAmount)} · {result.order.paymentMethod === 'COD' ? 'Cash on delivery' : 'Razorpay TEST'}</p>
       {result.order.paymentMethod === 'ONLINE' && <PayOrderButton orderId={result.order.id} />}
       <div className="mt-4 flex flex-wrap gap-4">
-        <Link href="/orders" className="underline">View My Orders</Link>
-        <Link href="/" className="underline">Continue shopping</Link>
+        <Link href="/orders" className="font-semibold">View My Orders</Link>
+        <Link href="/" className="font-semibold">Continue shopping</Link>
       </div>
     </>
   )
 
-  if (!items.length) return <p>Your cart is empty. <Link href="/" className="underline">Browse products</Link></p>
+  if (!items.length) return <p>Your cart is empty. <Link href="/" className="font-semibold">Browse products</Link></p>
 
   return (
     <>
@@ -93,7 +93,7 @@ export default function CheckoutForm() {
             Estimated subtotal <span>{currency.format(subtotal)}</span>
           </p>
           {result?.error && <p role="alert" className="mt-3 text-sm text-red-800">{result.error}</p>}
-          {result?.signIn && <p className="mt-3 text-sm"><Link href="/login" className="underline">Log in again</Link> to place your order.</p>}
+          {result?.signIn && <p className="mt-3 text-sm"><Link href="/login" className="font-semibold">Log in again</Link> to place your order.</p>}
           <button type="submit" disabled={pending || result?.signIn}
             className="mt-4 w-full rounded bg-green-900 px-4 py-2 text-white disabled:opacity-50">
             {pending ? 'Placing order…' : 'Place order'}

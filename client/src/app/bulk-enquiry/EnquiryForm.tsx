@@ -27,7 +27,7 @@ export default function EnquiryForm() {
   if (result?.submitted) return (
     <>
       <p role="status">Your enquiry was submitted.</p>
-      <Link href="/" className="mt-4 inline-block underline">Back to products</Link>
+      <Link href="/" className="mt-4 inline-block font-semibold">Back to products</Link>
     </>
   )
 

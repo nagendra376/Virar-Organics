@@ -45,7 +45,7 @@ export default function PayOrderButton({ orderId }: { orderId: string }) {
       {state === 'submitted' ? (
         <>
           <p role="status" className="text-sm">Payment submitted. Waiting for confirmation.</p>
-          <button type="button" className="mt-2 text-sm underline" onClick={() => router.refresh()}>Refresh status</button>
+          <button type="button" className="mt-2 text-sm font-semibold" onClick={() => router.refresh()}>Refresh status</button>
         </>
       ) : (
         <button type="button" disabled={state === 'busy'} onClick={() => void pay()}

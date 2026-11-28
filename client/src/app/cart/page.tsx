@@ -16,7 +16,7 @@ export default function CartPage() {
         {items.map(({ product, quantity }) => (
           <li key={product._id} className="flex flex-wrap items-center justify-between gap-4 py-4">
             <div>
-              <Link className="font-semibold underline" href={`/products/${encodeURIComponent(product.slug)}`}>
+              <Link className="font-semibold" href={`/products/${encodeURIComponent(product.slug)}`}>
                 {product.name}
               </Link>
               <p className="text-sm text-stone-600">{currency.format(product.price)} / {product.unit}</p>
@@ -29,7 +29,7 @@ export default function CartPage() {
               <button type="button" aria-label={`Increase ${product.name} quantity`}
                 disabled={quantity >= product.stock} onClick={() => changeQuantity(product._id, quantity + 1)}
                 className="rounded border border-stone-300 px-2 disabled:opacity-50">+</button>
-              <button type="button" aria-label={`Remove ${product.name}`} className="ml-2 text-sm underline"
+              <button type="button" aria-label={`Remove ${product.name}`} className="ml-2 text-sm font-semibold"
                 onClick={() => removeFromCart(product._id)}>Remove</button>
             </div>
           </li>
@@ -37,7 +37,7 @@ export default function CartPage() {
       </ul>
       {items.length > 0 && <p className="mb-4 mt-2 font-semibold">Estimated subtotal {currency.format(subtotal)}</p>}
       <div className="flex items-center gap-4 text-sm">
-        <Link href="/" className="underline">Continue shopping</Link>
+        <Link href="/" className="font-semibold">Continue shopping</Link>
         {items.length > 0 && <Link href="/checkout" className="rounded bg-green-900 px-4 py-2 text-white">Checkout</Link>}
       </div>
     </main>

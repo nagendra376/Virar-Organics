@@ -27,7 +27,7 @@ export default async function DashboardPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-8">
       <h1 className="mb-5 text-2xl font-semibold">Dashboard</h1>
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to view the dashboard.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to view the dashboard.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.metrics && (
         <>

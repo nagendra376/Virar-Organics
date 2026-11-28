@@ -12,7 +12,7 @@ export default function AdminNav({ current }: { current: string }) {
     <nav aria-label="Admin" className="mb-6 flex flex-wrap gap-4 text-sm">
       {links.map(link => (
         <Link key={link.href} href={link.href} aria-current={link.href === current ? 'page' : undefined}
-          className={link.href === current ? 'font-semibold text-green-900' : 'underline'}>
+          className={link.href === current ? 'font-semibold text-green-900' : 'font-medium'}>
           {link.name}
         </Link>
       ))}

@@ -34,9 +34,9 @@ export default async function LeadNotesPage({ params }: { params: Promise<{ id: 
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-8">
-      <Link href="/staff/leads" className="text-sm underline">Back to leads</Link>
+      <Link href="/staff/leads" className="text-sm font-semibold">Back to leads</Link>
       <h1 className="my-4 text-2xl font-semibold">{result.data ? `Notes for ${result.data.name}` : 'Lead notes'}</h1>
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to view notes.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to view notes.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.data && (
         <>

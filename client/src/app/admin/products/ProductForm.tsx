@@ -60,7 +60,7 @@ export function RemoveProduct({ id, name }: { id: string; name: string }) {
 
   return (
     <form action={action} className="mt-3">
-      <button type="submit" disabled={pending} aria-label={`Remove ${name}`} className="text-sm text-red-900 underline">
+      <button type="submit" disabled={pending} aria-label={`Remove ${name}`} className="text-sm text-red-900 font-semibold">
         {pending ? 'Removing…' : 'Remove from storefront'}
       </button>
       {state.message && <p role={state.error ? 'alert' : 'status'} className="mt-2 text-sm">{state.message}</p>}

@@ -43,10 +43,10 @@ export default async function OrdersPage() {
     <main className="mx-auto max-w-5xl px-5 py-8">
       <h1 className="mb-6 text-2xl font-semibold">My Orders</h1>
 
-      {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to see your orders.</p>}
+      {result.signIn && <p><Link href="/login" className="font-semibold">Log in</Link> to see your orders.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.orders?.length === 0 && (
-        <p>You have no orders yet. <Link href="/" className="underline">Browse products</Link></p>
+        <p>You have no orders yet. <Link href="/" className="font-semibold">Browse products</Link></p>
       )}
 
       <div className="grid gap-4">

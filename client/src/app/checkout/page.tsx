@@ -10,7 +10,7 @@ export default async function CheckoutPage() {
       {token ? <CheckoutForm /> : (
         <>
           <h1 className="mb-4 text-2xl font-semibold">Checkout</h1>
-          <p><Link href="/login" className="underline">Log in</Link> to place your order.</p>
+          <p><Link href="/login" className="font-semibold">Log in</Link> to place your order.</p>
         </>
       )}
     </main>
