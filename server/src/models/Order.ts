@@ -36,6 +36,7 @@ export interface IOrder extends Document {
   stockRestored: boolean;
   createdAt: Date;
   updatedAt: Date;
+  reservationExpiresAt?: Date;
 }
 
 const orderItemSchema = new Schema<IOrderItem>(
@@ -78,6 +79,9 @@ const orderSchema = new Schema<IOrder>(
     razorpayOrderId: { type: String, sparse: true, index: true },
     stockDeducted: { type: Boolean, default: false },
     stockRestored: { type: Boolean, default: false },
+    reservationExpiresAt: {
+  type: Date
+},
   },
   { timestamps: true }
 );
