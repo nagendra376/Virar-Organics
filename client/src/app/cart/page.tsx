@@ -36,7 +36,10 @@ export default function CartPage() {
         ))}
       </ul>
       {items.length > 0 && <p className="mb-4 mt-2 font-semibold">Estimated subtotal {currency.format(subtotal)}</p>}
-      <Link href="/" className="text-sm underline">Continue shopping</Link>
+      <div className="flex items-center gap-4 text-sm">
+        <Link href="/" className="underline">Continue shopping</Link>
+        {items.length > 0 && <Link href="/checkout" className="rounded bg-green-900 px-4 py-2 text-white">Checkout</Link>}
+      </div>
     </main>
   )
 }

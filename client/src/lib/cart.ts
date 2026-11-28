@@ -54,3 +54,7 @@ export function changeQuantity(productId: string, quantity: number) {
 export function removeFromCart(productId: string) {
   saveCart(readCart(snapshot()).filter(item => item.product._id !== productId))
 }
+
+export function clearCart() {
+  saveCart([])
+}
