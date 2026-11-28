@@ -9,6 +9,7 @@ import {
 } from "./middleware/error.middleware.js";
 import authRoutes from "./routes/auth.routes.js";
 import productRoutes from "./routes/product.routes.js";
+import categoryRoutes from "./routes/category.routes.js";
 
 const app = express();
 
@@ -40,17 +41,14 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-// Feature routes will be registered here.
 app.use("/api/auth", authRoutes);
-
+app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
 
-// Handle unknown routes
 app.use((_req, _res, next) => {
   next(new AppError("Route not found", 404));
 });
 
-// Error handler must be last
 app.use(errorHandler);
 
 export default app;

@@ -1,6 +1,5 @@
 
 import { Router } from "express";
-
 import {
   getProducts,
   getProductBySlug,
@@ -15,26 +14,20 @@ import { authorize } from "../middleware/role.middleware.js";
 
 const router = Router();
 
-// Public routes
+// Public
 router.get("/", getProducts);
 
+// Admin listing must come before /:slug
+router.get("/admin", authenticate, authorize("admin"), getAdminProducts);
+
+// Public product details
 router.get("/:slug", getProductBySlug);
 
-// Admin-only product listing
-router.get(
-  "/admin",
-  authenticate,
-  authorize("admin"),
-  getAdminProducts
-);
-
-// All remaining routes require admin access
+// Admin product management
 router.use(authenticate, authorize("admin"));
 
 router.post("/", createProduct);
-
 router.patch("/:id", updateProduct);
-
 router.delete("/:id", deleteProduct);
 
 export default router;

@@ -12,7 +12,6 @@ import {
 import { AppError } from "../utils/AppError.js";
 
 
-// Helper for safe pagination.
 const getPagination = (req: Request) => {
   const page = Number(req.query.page ?? 1);
   const limit = Number(req.query.limit ?? 8);
@@ -34,7 +33,6 @@ const getPagination = (req: Request) => {
 };
 
 
-// PUBLIC PRODUCT LIST
 export const getProducts = async (
   req: Request,
   res: Response
@@ -71,7 +69,6 @@ export const getProducts = async (
 };
 
 
-// SINGLE PRODUCT
 export const getProductBySlug = async (
   req: Request,
   res: Response
@@ -92,7 +89,6 @@ export const getProductBySlug = async (
 };
 
 
-// ADMIN PRODUCT LIST
 export const getAdminProducts = async (
   req: Request,
   res: Response
@@ -117,7 +113,6 @@ export const getAdminProducts = async (
 };
 
 
-// CREATE PRODUCT
 export const createProduct = async (
   req: Request,
   res: Response
@@ -135,7 +130,6 @@ export const createProduct = async (
 };
 
 
-// UPDATE PRODUCT
 export const updateProduct = async (
   req: Request,
   res: Response
@@ -159,7 +153,6 @@ export const updateProduct = async (
 };
 
 
-// DELETE PRODUCT
 export const deleteProduct = async (
   req: Request,
   res: Response
