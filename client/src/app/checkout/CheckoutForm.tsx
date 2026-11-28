@@ -33,7 +33,9 @@ export default function CheckoutForm() {
 
   if (result?.order) return (
     <>
-      <h1 className="text-2xl font-semibold">Order placed</h1>
+      <h1 className="text-2xl font-semibold">
+        {result.order.paymentMethod === 'ONLINE' ? 'Awaiting payment' : 'Order placed'}
+      </h1>
       <p className="mt-3" role="status">Order {result.order.orderNumber} · {currency.format(result.order.totalAmount)} · {result.order.paymentMethod === 'COD' ? 'Cash on delivery' : 'Razorpay TEST'}</p>
       {result.order.paymentMethod === 'ONLINE' && <PayOrderButton orderId={result.order.id} />}
       <div className="mt-4 flex flex-wrap gap-4">

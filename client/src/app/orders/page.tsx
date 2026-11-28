@@ -59,7 +59,11 @@ export default async function OrdersPage() {
                   <time dateTime={order.createdAt}>{date.format(new Date(order.createdAt))}</time>
                 </p>
               </div>
-              <p className="rounded border border-stone-200 px-2 py-1 text-sm">{order.orderStatus}</p>
+              <p className="rounded border border-stone-200 px-2 py-1 text-sm">
+                {order.paymentMethod === 'ONLINE' && order.orderStatus === 'Pending'
+                  ? 'Awaiting payment'
+                  : order.orderStatus}
+              </p>
             </div>
 
             <ul className="my-3 border-y border-stone-200 py-2 text-sm">

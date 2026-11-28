@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+import { getSessionRole } from '../lib/session'
 import Link from 'next/link'
 import AddToCart from '../components/AddToCart'
 import ProductPrice from '../components/ProductPrice'
@@ -6,6 +8,10 @@ import { getCatalog } from '../lib/catalog'
 type SearchParams = Record<string, string | string[] | undefined>
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const role = await getSessionRole()
+  if (role === 'admin') redirect('/admin')
+  if (role === 'sales_executive') redirect('/staff/leads')
+
   const params = await searchParams
   const search = typeof params.search === 'string' ? params.search.trim() : ''
   const category = typeof params.category === 'string' ? params.category : ''
