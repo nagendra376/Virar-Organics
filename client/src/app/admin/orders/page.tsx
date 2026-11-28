@@ -42,7 +42,12 @@ export default async function AdminOrdersPage() {
       <h1 className="mb-5 text-2xl font-semibold">Manage orders</h1>
       {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to manage orders.</p>}
       {result.error && <p role="alert">{result.error}</p>}
-      {result.orders && <Link href="/staff/leads" className="mb-5 inline-block text-sm underline">Leads</Link>}
+      {result.orders && (
+        <nav aria-label="Admin" className="mb-5 flex gap-4 text-sm underline">
+          <Link href="/admin/products">Products</Link>
+          <Link href="/staff/leads">Leads</Link>
+        </nav>
+      )}
       {result.orders?.length === 0 && <p>No orders yet.</p>}
       {!!result.orders?.length && (
         <div className="overflow-x-auto rounded border border-stone-200">

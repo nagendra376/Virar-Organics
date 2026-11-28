@@ -270,6 +270,10 @@ export const updateProduct = async (
   }
 
   if (data.stock !== undefined) {
+    if (data.expectedStock !== undefined && data.expectedStock !== product.stock) {
+      throw new AppError("Stock changed. Refresh the product before updating stock.", 409);
+    }
+    product.$where = { stock: product.stock };
     product.stock = data.stock;
   }
 
@@ -281,7 +285,14 @@ export const updateProduct = async (
     product.isActive = data.isActive;
   }
 
-  return await product.save();
+  try {
+    return await product.save();
+  } catch (error) {
+    if (data.stock !== undefined && error instanceof mongoose.Error.DocumentNotFoundError) {
+      throw new AppError("Stock changed. Refresh the product before updating stock.", 409);
+    }
+    throw error;
+  }
 };
 
 

@@ -37,6 +37,7 @@ export const updateProductSchema = z.object({
   price: z.number().finite().positive().optional(),
 
   stock: z.number().int().min(0).optional(),
+  expectedStock: z.number().int().min(0).optional(),
 
   imageUrl: z.union([
     z.string().url(),
@@ -45,7 +46,7 @@ export const updateProductSchema = z.object({
 
   isActive: z.boolean().optional()
 }).refine(
-  (data) => Object.keys(data).length > 0,
+  (data) => Object.keys(data).some(key => key !== "expectedStock"),
   {
     message: "At least one field is required"
   }
