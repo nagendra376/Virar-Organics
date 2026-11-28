@@ -45,32 +45,13 @@ npm --prefix client run dev
 | Leads | Bulk enquiries, lead status, and follow-up dates |
 | Lead notes | Notes attached to a lead, with author and creation date |
 
-## Demo data
-
-For a demo database, set `MONGODB_URI` and the three demo password variables shown in [server/.env.example](server/.env.example). Use a MongoDB replica set so the sample orders and their stock deductions can be inserted in a transaction.
-
-Run from the repository root.
-
-```bash
-npm --prefix server ci
-npm --prefix server run seed:demo
-```
-
-| Role | Login | Password variable |
-| --- | --- | --- |
-| Admin | `admin@virarorganics.example` | `DEMO_ADMIN_PASSWORD` |
-| Sales Executive | `sales@virarorganics.example` | `DEMO_SALES_PASSWORD` |
-| Customer | `customer@virarorganics.example` | `DEMO_CUSTOMER_PASSWORD` |
-
-The seed adds 10 products, 5 leads, and 3 COD orders. It leaves existing records and passwords in place on reruns. The demo customer owns the three sample orders.
-
 ## Required reliability scenarios
 
 ### Two customers try to buy the last unit
 
 Checkout conditionally decrements available stock only when it is at least the requested quantity. The stock changes and order creation run in one MongoDB transaction. If another checkout takes the last unit, the losing request returns HTTP 409 and the transaction rolls back any other items it reserved. Cancellation restores stock in a transaction and records that it was restored.
 
-In a disposable MongoDB replica set, two customer accounts sent concurrent COD checkouts for the seeded last unit of mustard oil. One returned HTTP 201, one returned HTTP 409, and stock finished at zero. Two concurrent cancellation attempts then restored exactly one unit.
+In a disposable MongoDB replica set, two customer accounts sent concurrent COD checkouts for the last unit of a test product. One returned HTTP 201, one returned HTTP 409, and stock finished at zero. Two concurrent cancellation attempts then restored exactly one unit.
 
 ### Payment completes after the browser closes
 
@@ -82,6 +63,6 @@ To verify delivery from Razorpay itself, register the deployed API webhook URL i
 
 ## Deployment
 
-Run the Express API as a long-lived Node service so the reservation expiry job can run. Build each service with its own `npm run build` and start it with `npm start`. Set the client's `API_URL` to the deployed API address and the API's `CLIENT_URL` to the storefront origin. Configure HTTPS on both and supply credentials through the hosting provider's environment settings. Seed the demo database, then verify all three accounts and the Razorpay TEST webhook against the live URLs.
+Run the Express API as a long-lived Node service so the reservation expiry job can run. Build each service with its own `npm run build` and start it with `npm start`. Set the client's `API_URL` to the deployed API address and the API's `CLIENT_URL` to the storefront origin. Configure HTTPS on both and supply credentials through the hosting provider's environment settings. Verify all three account roles and the Razorpay TEST webhook against the live URLs.
 
 The [assignment answers](ASSIGNMENT_ANSWERS.md) cover email deliverability, 502 incident response, and remaining work.
