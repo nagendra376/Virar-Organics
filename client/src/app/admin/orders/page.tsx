@@ -1,3 +1,4 @@
+import AdminNav from '../AdminNav'
 import Link from 'next/link'
 import { apiFetch } from '../../../lib/api'
 import { currency } from '../../../lib/currency'
@@ -43,10 +44,7 @@ export default async function AdminOrdersPage() {
       {result.signIn && <p><Link href="/login" className="underline">Log in</Link> to manage orders.</p>}
       {result.error && <p role="alert">{result.error}</p>}
       {result.orders && (
-        <nav aria-label="Admin" className="mb-5 flex gap-4 text-sm underline">
-          <Link href="/admin/products">Products</Link>
-          <Link href="/staff/leads">Leads</Link>
-        </nav>
+        <AdminNav current="/admin/orders" />
       )}
       {result.orders?.length === 0 && <p>No orders yet.</p>}
       {!!result.orders?.length && (

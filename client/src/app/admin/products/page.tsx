@@ -1,3 +1,4 @@
+import AdminNav from '../AdminNav'
 import Link from 'next/link'
 import { apiFetch } from '../../../lib/api'
 import { currency } from '../../../lib/currency'
@@ -39,10 +40,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       {result.error && <p role="alert">{result.error}</p>}
       {listing && categories && (
         <>
-          <nav aria-label="Admin" className="mb-5 flex gap-4 text-sm underline">
-            <Link href="/admin/orders">Orders</Link>
-            <Link href="/staff/leads">Leads</Link>
-          </nav>
+          <AdminNav current="/admin/products" />
 
           <details className="mb-6 rounded border border-stone-200 p-4">
             <summary className="cursor-pointer font-semibold">Add product</summary>

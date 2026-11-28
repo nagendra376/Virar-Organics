@@ -194,8 +194,11 @@ export async function updateOrderStatus(orderId: string, status: "Shipped" | "De
   if (!order) throw new AppError("Order not found", 404);
   if (!nextStatuses(order).includes(status)) throw new AppError("Order cannot move to that status", 409);
 
-  const updates: { orderStatus: OrderStatus; paymentStatus?: "paid" } = { orderStatus: status };
-  if (status === "Delivered" && order.paymentMethod === "COD") updates.paymentStatus = "paid";
+  const updates: { orderStatus: OrderStatus; paymentStatus?: "paid"; paidAt?: Date } = { orderStatus: status };
+  if (status === "Delivered" && order.paymentMethod === "COD") {
+    updates.paymentStatus = "paid";
+    updates.paidAt = order.paidAt ?? new Date();
+  }
 
   const updated = await Order.findOneAndUpdate(
     { _id: orderId, orderStatus: order.orderStatus },

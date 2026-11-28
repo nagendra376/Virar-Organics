@@ -219,6 +219,7 @@ export const processWebhook = async (
         paymentRecord.status = "captured";
 
         order.paymentStatus = "paid";
+        order.paidAt = new Date();
         order.orderStatus = "Paid";
 
         await paymentRecord.save({ session });

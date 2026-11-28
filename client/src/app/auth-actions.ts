@@ -26,7 +26,7 @@ async function authenticate(mode: 'login' | 'register', fields: FormData): Promi
       return { error: result.errors?.[0]?.message || result.message || 'Authentication failed.' }
     }
     await setSessionToken(result.token)
-    if (result.user?.role === 'admin') destination = '/admin/orders'
+    if (result.user?.role === 'admin') destination = '/admin'
     if (result.user?.role === 'sales_executive') destination = '/staff/leads'
   } catch {
     return { error: 'The account service is unavailable. Please try again.' }
