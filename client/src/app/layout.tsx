@@ -16,9 +16,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en">
       <body className="bg-white text-stone-900">
         <header className="border-b border-stone-200">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
             <Link href="/" className="font-serif text-2xl font-bold text-green-950">Virar Organics</Link>
-            <nav aria-label="Store" className="flex items-center gap-4">
+            <nav aria-label="Store" className="flex flex-wrap items-center gap-4">
+              <Link href="/orders" className="text-sm underline">My Orders</Link>
               <CartLink />
               {signedIn ? (
                 <form action={logout}>

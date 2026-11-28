@@ -34,7 +34,10 @@ export default function CheckoutForm() {
     <>
       <h1 className="text-2xl font-semibold">Order placed</h1>
       <p className="mt-3" role="status">Order {result.order.orderNumber} · {currency.format(result.order.totalAmount)} · Cash on delivery</p>
-      <Link href="/" className="mt-4 inline-block underline">Continue shopping</Link>
+      <div className="mt-4 flex flex-wrap gap-4">
+        <Link href="/orders" className="underline">View My Orders</Link>
+        <Link href="/" className="underline">Continue shopping</Link>
+      </div>
     </>
   )
 
