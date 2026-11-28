@@ -53,10 +53,7 @@ export const cancelOrder = async (
     throw new AppError("Invalid order ID", 400);
   }
 
-  const order = await orderService.cancelOrder(
-    id,
-    req.user!.id
-  );
+  const order = await orderService.cancelOrder(id);
 
   res.status(200).json({
     success: true,

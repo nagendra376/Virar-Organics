@@ -49,15 +49,9 @@ export const getProducts = async (
       ? req.query.category
       : undefined;
 
-  const availability =
-    typeof req.query.availability === "string"
-      ? req.query.availability
-      : undefined;
-
   const result = await productService.getProducts({
     search,
     category,
-    availability,
     page,
     limit
   });

@@ -32,7 +32,6 @@ export interface IOrder extends Document {
   paymentStatus: PaymentStatus;
   orderStatus: OrderStatus;
   razorpayOrderId?: string;
-  stockDeducted: boolean;
   stockRestored: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -77,7 +76,6 @@ const orderSchema = new Schema<IOrder>(
       default: "Pending",
     },
     razorpayOrderId: { type: String, sparse: true, index: true },
-    stockDeducted: { type: Boolean, default: false },
     stockRestored: { type: Boolean, default: false },
     reservationExpiresAt: {
   type: Date

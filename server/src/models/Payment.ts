@@ -5,10 +5,13 @@ export interface IPayment extends Document {
   gateway: "razorpay";
   razorpayOrderId: string;
   razorpayPaymentId?: string;
-  razorpaySignature?: string;
   amount: number;
-  status: "created" | "captured" | "failed";
-  rawPayload?: Record<string, unknown>;
+  status:
+  | "created"
+  | "captured"
+  | "failed"
+  | "refunded"
+  | "refund_pending";
 }
 
 const paymentSchema = new Schema<IPayment>(
@@ -17,10 +20,8 @@ const paymentSchema = new Schema<IPayment>(
     gateway: { type: String, enum: ["razorpay"], default: "razorpay" },
     razorpayOrderId: { type: String, required: true, index: true },
     razorpayPaymentId: { type: String, unique: true, sparse: true },
-    razorpaySignature: { type: String },
     amount: { type: Number, required: true, min: 0 },
-    status: { type: String, enum: ["created", "captured", "failed"], default: "created" },
-    rawPayload: { type: Schema.Types.Mixed },
+    status: { type: String, enum: ["created", "captured", "failed", "refunded", "refund_pending"], default: "created" },
   },
   { timestamps: true }
 );

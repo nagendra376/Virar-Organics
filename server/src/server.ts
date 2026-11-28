@@ -16,10 +16,6 @@ const startServer = async (): Promise<void> => {
       expireReservations().catch(console.error);
     }, 60 * 1000);
 
-    setInterval(() => {
-      expireReservations().catch(console.error);
-    }, 60 * 1000);
-
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });

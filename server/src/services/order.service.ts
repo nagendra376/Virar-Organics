@@ -87,7 +87,6 @@ export const createOrder = async (
           paymentMethod: data.paymentMethod,
           paymentStatus: "pending",
           orderStatus: "Pending",
-          stockDeducted: true,
           stockRestored: false,
           reservationExpiresAt: expiresAt
         }],
@@ -109,8 +108,7 @@ export const getMyOrders = async (userId: string) => {
 };
 
 export const cancelOrder = async (
-  orderId: string,
-  userId: string
+  orderId: string
 ) => {
   const session = await mongoose.startSession();
 
@@ -120,7 +118,6 @@ export const cancelOrder = async (
     await session.withTransaction(async () => {
       const order = await Order.findOne({
         _id: orderId,
-        user: userId,
         orderStatus: "Pending",
         paymentStatus: { $ne: "paid" },
         stockRestored: false

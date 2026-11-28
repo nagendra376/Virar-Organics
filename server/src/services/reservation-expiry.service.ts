@@ -1,7 +1,7 @@
 
 import mongoose from "mongoose";
 import Order from "../models/Order.js";
-import Product from "../models/Product.js";
+import { restoreStock } from "./inventory.service.js";
 
 export const expireReservations = async () => {
   const expiredOrders = await Order.find({
@@ -39,21 +39,13 @@ export const expireReservations = async () => {
 
         if (!order) return;
 
-        for (const orderItem of order.items) {
-          const result = await Product.updateOne(
-            { _id: orderItem.product },
-            {
-              $inc: {
-                stock: orderItem.quantity
-              }
-            },
-            { session }
-          );
-
-          if (result.matchedCount === 0) {
-            throw new Error("Product not found during stock restoration");
-          }
-        }
+        await restoreStock(
+          order.items.map(orderItem => ({
+            productId: orderItem.product.toString(),
+            quantity: orderItem.quantity
+          })),
+          session
+        );
       });
     } finally {
       await session.endSession();

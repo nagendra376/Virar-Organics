@@ -24,14 +24,12 @@ export const getProducts = async (params: {
   category?: string;
   page: number;
   limit: number;
-  availability?: string;
 }) => {
   const {
     search,
     category,
     page,
-    limit,
-    availability
+    limit
   } = params;
 
   const filter: Record<string, any> = {
@@ -71,16 +69,6 @@ export const getProducts = async (params: {
     }
 
     filter.category = categoryDoc._id;
-  }
-
-  // Show only products that have available stock.
-  if (availability === "available") {
-    filter.$expr = {
-      $gt: [
-        { $subtract: ["$stock", "$reservedStock"] },
-        0
-      ]
-    };
   }
 
   const skip = (page - 1) * limit;
@@ -209,7 +197,6 @@ export const createProduct = async (
     ...data,
     slug,
     category: category._id,
-    reservedStock: 0,
     isActive: true
   });
 };
@@ -245,17 +232,6 @@ export const updateProduct = async (
     }
 
     product.category = category._id;
-  }
-
-  // Do not reduce total stock below reserved quantity.
-  if (
-    data.stock !== undefined &&
-    data.stock < product.reservedStock
-  ) {
-    throw new AppError(
-      `At least ${product.reservedStock} units are reserved`,
-      409
-    );
   }
 
   if (data.name !== undefined) {
@@ -302,13 +278,6 @@ export const updateProduct = async (
   }
 
   if (data.isActive !== undefined) {
-    if (data.isActive === false && product.reservedStock > 0) {
-      throw new AppError(
-        "Cannot deactivate a product with active reservations",
-        409
-      );
-    }
-
     product.isActive = data.isActive;
   }
 

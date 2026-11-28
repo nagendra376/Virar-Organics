@@ -13,7 +13,6 @@ export interface IProduct extends Document {
   unit: string;
   price: number;
   stock: number;
-  reservedStock: number;
   imageUrl: string;
   isActive: boolean;
   createdAt: Date;
@@ -66,18 +65,6 @@ const productSchema = new Schema<IProduct>(
       required: true,
       min: 0,
       default: 0
-    },
-
-    reservedStock: {
-      type: Number,
-      required: true,
-      min: 0,
-      default: 0
-    },
-
-    imageUrl: {
-      type: String,
-      default: ""
     },
 
     isActive: {
