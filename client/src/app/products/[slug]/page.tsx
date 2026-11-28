@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import AddToCart from '../../../components/AddToCart'
 import ProductPrice from '../../../components/ProductPrice'
 import { getProduct } from '../../../lib/catalog'
 
@@ -23,6 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <h1 className="mt-5 text-3xl font-semibold">{product.name}</h1>
       <p className="mt-3 max-w-2xl">{product.description}</p>
       <ProductPrice product={product} />
+      <AddToCart product={product} />
     </main>
   )
 }

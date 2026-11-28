@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AddToCart from '../components/AddToCart'
 import ProductPrice from '../components/ProductPrice'
 import { getCatalog } from '../lib/catalog'
 
@@ -61,6 +62,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </Link>
             </h2>
             <ProductPrice product={product} />
+            <AddToCart product={product} />
           </article>
         ))}
       </div>

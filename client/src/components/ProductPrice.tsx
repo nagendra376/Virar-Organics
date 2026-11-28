@@ -1,6 +1,6 @@
 import type { Product } from '../lib/catalog'
 
-const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })
+import { currency } from '../lib/currency'
 
 export default function ProductPrice({ product }: { product: Product }) {
   return (
