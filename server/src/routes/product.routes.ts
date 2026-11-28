@@ -14,16 +14,12 @@ import { authorize } from "../middleware/role.middleware.js";
 
 const router = Router();
 
-// Public
 router.get("/", getProducts);
 
-// Admin listing must come before /:slug
 router.get("/admin", authenticate, authorize("admin"), getAdminProducts);
 
-// Public product details
 router.get("/:slug", getProductBySlug);
 
-// Admin product management
 router.use(authenticate, authorize("admin"));
 
 router.post("/", createProduct);

@@ -11,11 +11,11 @@ export const getCategories = async (
   _req: Request,
   res: Response
 ) => {
-  const categories = await categoryService.getCategories();
+  const data = await categoryService.getCategories();
 
   res.status(200).json({
     success: true,
-    data: categories
+    data
   });
 };
 
@@ -23,11 +23,11 @@ export const getAdminCategories = async (
   _req: Request,
   res: Response
 ) => {
-  const categories = await categoryService.getCategories(true);
+  const data = await categoryService.getCategories(true);
 
   res.status(200).json({
     success: true,
-    data: categories
+    data
   });
 };
 
@@ -35,13 +35,13 @@ export const createCategory = async (
   req: Request,
   res: Response
 ) => {
-  const data = createCategorySchema.parse(req.body);
-  const category = await categoryService.createCategory(data);
+  const input = createCategorySchema.parse(req.body);
+  const data = await categoryService.createCategory(input);
 
   res.status(201).json({
     success: true,
     message: "Category created",
-    data: category
+    data
   });
 };
 
@@ -55,13 +55,13 @@ export const updateCategory = async (
     throw new AppError("Invalid category ID", 400);
   }
 
-  const data = updateCategorySchema.parse(req.body);
-  const category = await categoryService.updateCategory(id, data);
+  const input = updateCategorySchema.parse(req.body);
+  const data = await categoryService.updateCategory(id, input);
 
   res.status(200).json({
     success: true,
     message: "Category updated",
-    data: category
+    data
   });
 };
 

@@ -8,18 +8,20 @@ import type {
   UpdateCategoryInput
 } from "../validators/category.validator.js";
 
-// Get categories
 export const getCategories = async (admin = false) => {
-  const filter = admin ? {} : { isActive: true };
-
-  return Category.find(filter).sort({ name: 1 });
+  return Category.find(
+    admin ? {} : { isActive: true }
+  ).sort({ name: 1 });
 };
 
-// Create category
 export const createCategory = async (
   data: CreateCategoryInput
 ) => {
   const slug = slugify(data.name);
+
+  if (!slug) {
+    throw new AppError("Invalid category name", 400);
+  }
 
   const existing = await Category.findOne({ slug });
 
@@ -33,7 +35,6 @@ export const createCategory = async (
   });
 };
 
-// Update category
 export const updateCategory = async (
   id: string,
   data: UpdateCategoryInput
@@ -67,10 +68,7 @@ export const updateCategory = async (
     });
 
     if (hasProducts) {
-      throw new AppError(
-        "Category has active products",
-        409
-      );
+      throw new AppError("Category has active products", 409);
     }
   }
 
@@ -81,7 +79,6 @@ export const updateCategory = async (
   return category.save();
 };
 
-// Delete category (soft delete)
 export const deleteCategory = async (id: string) => {
   return updateCategory(id, { isActive: false });
 };
