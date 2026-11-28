@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import app from "./app.js";
@@ -10,6 +9,12 @@ const PORT = process.env.PORT || 5000;
 const startServer = async (): Promise<void> => {
   try {
     await connectDB();
+
+    await expireReservations();
+
+    setInterval(() => {
+      expireReservations().catch(console.error);
+    }, 60 * 1000);
 
     setInterval(() => {
       expireReservations().catch(console.error);
